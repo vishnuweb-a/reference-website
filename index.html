@@ -9,5 +9,9 @@
 <link rel="preload" as="image" href="logo.jpg" />
 <title>Samvedna | Psychological &amp; Counselling Centre</title>
 </head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<body><div id="root"></div>
+<script>
+// Shows the splash before the app has downloaded; main.jsx reads data-splash. Once per tab session; add ?splash to replay.
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(new URLSearchParams(location.search).has('splash')||!sessionStorage.getItem('samvedna-splash'))){document.documentElement.dataset.splash='';document.getElementById('root').innerHTML='<div class="splash" aria-hidden="true"><img src="logo.jpg" alt="" class="brand-mark splash-mark"><span class="splash-word">samvedna</span><span class="splash-name">Psychological &amp; Counselling Centre</span></div>'}}catch(e){}
+</script><script type="module" src="/src/main.jsx"></script></body>
 </html>

@@ -4,14 +4,11 @@ import { Accordion, Dialog, Slot } from 'radix-ui'
 import { cva } from 'class-variance-authority'
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowRight, ArrowUpRight, Camera, Menu, Plus, X } from 'lucide-react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '@fontsource-variable/dm-sans'
 import '@fontsource/instrument-serif/400.css'
 import '@fontsource/instrument-serif/400-italic.css'
 import './style.css'
 import { BookingDialog } from './BookingDialog.jsx'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const instagram = 'https://www.instagram.com/samvedna.therapy/'
 const media = name => import.meta.env.BASE_URL + 'media/' + name + '.webp'
@@ -43,13 +40,8 @@ function Brand() {
   return <a href="#top" className="brand" aria-label="Samvedna home"><img src={logo} alt="" className="brand-mark" /><span>samvedna</span></a>
 }
 
-// Once per tab session; add ?splash to the URL to replay it.
-function shouldSplash() {
-  try {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-    return new URLSearchParams(location.search).has('splash') || !sessionStorage.getItem('samvedna-splash')
-  } catch { return false }
-}
+// Decided by the inline script in index.html, which already painted the splash.
+const shouldSplash = () => 'splash' in document.documentElement.dataset
 
 function App() {
   const page = useRef(null)
@@ -83,24 +75,13 @@ function App() {
       let open = 0
       try {
         if (splash) {
-          open = .95
-          tl.from('.splash-mark', { y: 8, autoAlpha: 0, duration: .45, ease: 'power2.out' })
-            .from('.splash-word, .splash-name', { autoAlpha: 0, duration: .4, stagger: .1, ease: 'power2.out' }, .2)
-            .to('.splash', { autoAlpha: 0, duration: .45, ease: 'power1.inOut', onComplete: finish }, open)
+          // The splash is already on screen from index.html, so it only holds briefly, then fades.
+          open = .6
+          tl.to('.splash', { autoAlpha: 0, duration: .45, ease: 'power1.inOut', onComplete: finish }, open)
         }
         tl.from('.hero-copy > *', { y: 25, opacity: 0, duration: .85, stagger: .1, ease: 'power3.out', clearProps: 'transform,opacity' }, open)
           .from('.hero-image img', { scale: 1.07, duration: 1.5, ease: 'power3.out', clearProps: 'transform' }, open)
       } catch { finish() }
-      gsap.utils.toArray('[data-reveal]').forEach(element => {
-        gsap.from(element, {
-          y: 22,
-          opacity: .25,
-          duration: .8,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: element, start: 'top 94%', once: true },
-          clearProps: 'transform,opacity',
-        })
-      })
     }, page)
     return () => { clearTimeout(safety); root.style.overflow = overflow; motion.revert() }
   }, [])
@@ -116,7 +97,7 @@ function App() {
       <span className="splash-name">Psychological & Counselling Centre</span>
     </div>}
     <a className="skip-link" href="#main">Skip to content</a>
-    <div className="dark">
+    <div className="dark" inert={splash}>
       <header className="shell topbar flex items-center justify-between gap-6">
         <Brand />
         <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(([name, url]) => <a key={url} href={url}>{name}</a>)}</nav>
@@ -160,7 +141,7 @@ function App() {
         </section>
 
         <section id="about" className="about section">
-          <div className="shell editorial" data-reveal>
+          <div className="shell editorial">
             <div><p className="eyebrow"><span /> About Samvedna</p><img className="about-portrait" src={media('doctor')} alt="Portrait of the doctor at Samvedna" width="800" height="800" loading="lazy" /></div>
             <div><h2>Start with what’s<br /><em>on your mind.</em></h2><p>Samvedna is a psychological and counselling centre. If you’re considering a consultation, you can start by asking about the process and finding out what to expect.</p></div>
           </div>
@@ -168,9 +149,9 @@ function App() {
 
         <section id="consultations" className="section consultations">
           <div className="shell editorial">
-            <div data-reveal><p className="eyebrow"><span /> Consultations</p><h2>Your first<br /><em>step.</em></h2><p>Take a moment to find out what you need before arranging a visit.</p>
+            <div><p className="eyebrow"><span /> Consultations</p><h2>Your first<br /><em>step.</em></h2><p>Take a moment to find out what you need before arranging a visit.</p>
               <div className="consult-actions"><Button variant="green" onClick={openBooking}>Book a consultation</Button><Button asChild variant="outline"><a href={instagram} target="_blank" rel="noopener noreferrer">Enquire on Instagram<ArrowUpRight size={18} aria-hidden="true" /></a></Button></div></div>
-            <ol className="steps" data-reveal>
+            <ol className="steps">
               <li><span>01</span><div><h3>Reach out</h3><p>Send the centre a short message asking about a consultation.</p></div></li>
               <li><span>02</span><div><h3>Ask what you need to know</h3><p>Check fees, availability and what to expect at your first appointment.</p></div></li>
               <li><span>03</span><div><h3>Arrange a time</h3><p>Confirm your appointment details directly with the centre.</p></div></li>
@@ -180,9 +161,9 @@ function App() {
 
         <section id="space" className="section space">
           <div className="shell">
-            <div className="space-heading" data-reveal><div><p className="eyebrow"><span /> The space</p><h2>Inside <em>Samvedna.</em></h2></div><p>Take a look around before your first visit.</p></div>
+            <div className="space-heading"><div><p className="eyebrow"><span /> The space</p><h2>Inside <em>Samvedna.</em></h2></div><p>Take a look around before your first visit.</p></div>
             <Dialog.Root open={photo !== null} onOpenChange={open => { if (!open) setPhoto(null) }}>
-              <div className="gallery" data-reveal>{gallery.map((item, index) => <button className="gallery-tile" key={item.file} onClick={event => { closeGallery.current = event.currentTarget; setPhoto(index) }} aria-label={'View ' + item.title.toLowerCase()}><img loading="lazy" src={media(item.file)} alt={item.alt} /><span>{item.title}<ArrowUpRight size={17} /></span></button>)}</div>
+              <div className="gallery">{gallery.map((item, index) => <button className="gallery-tile" key={item.file} onClick={event => { closeGallery.current = event.currentTarget; setPhoto(index) }} aria-label={'View ' + item.title.toLowerCase()}><img loading="lazy" src={media(item.file)} alt={item.alt} /><span>{item.title}<ArrowUpRight size={17} /></span></button>)}</div>
               <Dialog.Portal><Dialog.Overlay className="overlay" />
                 {photo !== null && <Dialog.Content className="lightbox" onCloseAutoFocus={event => { event.preventDefault(); closeGallery.current?.focus() }} onKeyDown={event => { if (event.key === 'ArrowLeft') movePhoto(-1); if (event.key === 'ArrowRight') movePhoto(1) }}>
                   <div className="flex items-center justify-between gap-3"><Dialog.Title aria-live="polite">{gallery[photo].title}</Dialog.Title><Dialog.Close className="icon-button" aria-label="Close photo"><X /></Dialog.Close></div>
@@ -196,12 +177,12 @@ function App() {
         </section>
 
         <section id="faq" className="section faq">
-          <div className="shell editorial"><div data-reveal><p className="eyebrow"><span /> FAQ</p><h2>Before you<br /><em>book.</em></h2></div>
-          <Accordion.Root type="single" collapsible data-reveal>{questions.map(([question, answer]) => <Accordion.Item key={question} value={question} className="faq-item"><Accordion.Header><Accordion.Trigger className="faq-trigger">{question}<Plus aria-hidden="true" size={22} /></Accordion.Trigger></Accordion.Header><Accordion.Content className="faq-content"><p>{answer}</p></Accordion.Content></Accordion.Item>)}</Accordion.Root></div>
+          <div className="shell editorial"><div><p className="eyebrow"><span /> FAQ</p><h2>Before you<br /><em>book.</em></h2></div>
+          <Accordion.Root type="single" collapsible>{questions.map(([question, answer]) => <Accordion.Item key={question} value={question} className="faq-item"><Accordion.Header><Accordion.Trigger className="faq-trigger">{question}<Plus aria-hidden="true" size={22} /></Accordion.Trigger></Accordion.Header><Accordion.Content className="faq-content"><p>{answer}</p></Accordion.Content></Accordion.Item>)}</Accordion.Root></div>
         </section>
 
         <section id="contact" className="section contact">
-          <div className="shell editorial" data-reveal><div><p className="eyebrow"><span /> Get in touch</p><h2>Let’s start with<br /><em>a conversation.</em></h2></div><div><p>Message Samvedna to ask about a first consultation, check availability or find out how to visit the centre.</p><div className="consult-actions"><Button onClick={openBooking}>Book a consultation</Button><Button asChild variant="outline"><a href={instagram} target="_blank" rel="noopener noreferrer">Message on Instagram<ArrowUpRight size={18} aria-hidden="true" /></a></Button></div><span className="handle">@samvedna.therapy</span></div></div>
+          <div className="shell editorial"><div><p className="eyebrow"><span /> Get in touch</p><h2>Let’s start with<br /><em>a conversation.</em></h2></div><div><p>Message Samvedna to ask about a first consultation, check availability or find out how to visit the centre.</p><div className="consult-actions"><Button asChild><a href={instagram} target="_blank" rel="noopener noreferrer">Message on Instagram<ArrowUpRight size={18} aria-hidden="true" /></a></Button></div><span className="handle">@samvedna.therapy</span></div></div>
         </section>
       </main>
       <BookingDialog open={booking} onOpenChange={setBooking} onCloseAutoFocus={event => { event.preventDefault(); bookingReturn.current?.focus() }} />

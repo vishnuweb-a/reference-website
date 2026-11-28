@@ -5,6 +5,8 @@ body{margin:0}
 a,button{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
 :focus-visible{outline:2px solid #ab7647;outline-offset:5px}
+/* the darker tan only just clears 3:1 on the green; this lighter one is ~6:1 */
+.topbar :focus-visible,.hero :focus-visible,.contact :focus-visible,.footer :focus-visible{outline-color:#e0b48c}
 img{display:block;width:100%;object-fit:cover}
 .shell{width:min(1280px,calc(100% - 112px));margin-inline:auto}
 .dark{background:#183b33;color:#f8f6f1}
@@ -13,7 +15,7 @@ img{display:block;width:100%;object-fit:cover}
 .brand-mark{width:44px;height:44px;border:1px solid #d7dec8;border-radius:50%;object-fit:cover}
 .desktop-nav{display:flex;gap:clamp(18px,3vw,46px);font-size:14px;color:#e5ede5}
 .desktop-nav a,.quiet-link,.header-contact{transition:color .2s ease}
-.desktop-nav a:hover,.quiet-link:hover,.header-contact:hover{color:#edc7b7}
+@media(hover:hover){.desktop-nav a:hover,.quiet-link:hover,.header-contact:hover{color:#edc7b7}}
 .header-contact,.quiet-link{display:inline-flex;align-items:center;gap:9px;font-size:14px}
 .quiet-link{min-height:44px}
 .header-contact{border:1px solid #ffffff50;padding:11px 15px;border-radius:100px}
@@ -35,10 +37,9 @@ h2 em{color:#365649}
 .pill{border-radius:100px;padding:13px 19px;font-weight:700;font-size:14px;min-height:48px;transition:background .2s,color .2s,transform .12s}
 .pill:active:not(:disabled){transform:scale(.97)}
 .pill-primary{background:#e5ede5;color:#183b33}
-.pill-primary:hover{background:#fff}
 .pill-outline{border:1px solid currentColor}
-.pill-outline:hover{background:#183b330f}
-.dark .pill-outline:hover{background:#ffffff1a}
+/* hover only where a pointer can hover; on touch screens it sticks after a tap */
+@media(hover:hover){.pill-primary:hover{background:#fff}.pill-outline:hover{background:#183b330f}.dark .pill-outline:hover{background:#ffffff1a}.pill-green:hover:not(:disabled){background:#365649}.gallery-tile:hover img{filter:brightness(.88)}}
 .section{padding:clamp(70px,9vw,135px) 0;scroll-margin-top:12px}
 .editorial{display:grid;grid-template-columns:.85fr 1.15fr;align-items:start;gap:clamp(30px,7vw,115px)}
 .editorial p:not(.eyebrow),.space-heading>p{max-width:47ch;font-size:18px;line-height:1.65;margin:26px 0 0}
@@ -55,7 +56,6 @@ h2 em{color:#365649}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .gallery-tile{min-width:0;text-align:left;background:#f8f6f1;overflow:hidden;border-radius:9px}
 .gallery-tile img{aspect-ratio:1.15;transition:filter .25s;object-position:center}
-.gallery-tile:hover img{filter:brightness(.88)}
 .gallery-tile>span{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:14px;font-size:13px;font-weight:650}
 .faq-item{border-bottom:1px solid #c9d1c7}
 .faq-item:first-child{border-top:1px solid #c9d1c7}
@@ -83,7 +83,6 @@ h2 em{color:#365649}
 .splash-word{margin-top:26px;font-size:clamp(40px,12vw,58px);font-weight:650;letter-spacing:-.065em;line-height:1}
 .splash-name{margin-top:18px;max-width:100%;font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;line-height:1.6;color:#e5ede5;text-wrap:balance}
 .pill-green{background:#183b33;color:#f8f6f1}
-.pill-green:hover:not(:disabled){background:#365649}
 .pill:disabled{opacity:.45;cursor:not-allowed}
 .header-actions{display:flex;align-items:center;gap:12px}
 .mobile-menu>.pill{width:100%;margin-top:14px}
@@ -134,4 +133,4 @@ h2 em{color:#365649}
 @media(max-width:720px){.shell{width:calc(100% - 36px)}.topbar{min-height:68px}.desktop-nav,.header-contact{display:none}.mobile-toggle{display:grid;place-items:center;min-width:44px;min-height:44px}.hero{display:block;padding:50px 0 42px}.hero h1{font-size:clamp(70px,14vw,102px)}.eyebrow{margin-bottom:18px}.hero-description{margin:20px 0}.hero-figure{margin-top:32px}.hero-image{height:clamp(280px,75vw,470px)}.editorial{grid-template-columns:1fr;gap:27px}.about .eyebrow{margin-bottom:0}.space-heading{display:block}.space-heading>p{margin:12px 0 0}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.footer{flex-wrap:wrap}.contact .editorial p:not(.eyebrow){margin-top:0}h2{font-size:clamp(46px,16vw,63px)}}
 /* 320–380px phones: brand + Book + menu and words like "conversation." overflowed the viewport */
 @media(max-width:380px){.topbar{gap:12px}.brand{font-size:22px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.pill:active:not(:disabled){transform:none;filter:brightness(.9)}}
