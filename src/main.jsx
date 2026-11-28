@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Accordion, Dialog, Slot } from 'radix-ui'
 import { cva } from 'class-variance-authority'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Camera, Menu, Plus, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowRight, ArrowUpRight, Camera, Menu, Plus, X } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '@fontsource-variable/dm-sans'
@@ -18,8 +18,8 @@ const media = name => import.meta.env.BASE_URL + 'media/' + name + '.webp'
 const logo = import.meta.env.BASE_URL + 'logo.jpg'
 const navigation = [['The centre', '#about'], ['Consultations', '#consultations'], ['The space', '#space'], ['FAQ', '#faq']]
 const gallery = [
-  { file: 'consultation', title: 'Consultation room', alt: 'Two chairs by a sunlit window in Samvedna’s consultation room' },
-  { file: 'reception', title: 'Reception', alt: 'Samvedna’s reception desk and waiting area' },
+  { file: 'consultation', title: 'Consultation room', alt: 'Two chairs by a sunlit window in Samvednaâ€™s consultation room' },
+  { file: 'reception', title: 'Reception', alt: 'Samvednaâ€™s reception desk and waiting area' },
   { file: 'studio', title: 'Inside the centre', alt: 'Inside the centre, with a colourful mountain mural and bookshelves' },
   { file: 'signage', title: 'Samvedna signage', alt: 'Samvedna Psychological & Counselling Centre sign' },
 ]
@@ -121,7 +121,7 @@ function App() {
         <Brand />
         <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(([name, url]) => <a key={url} href={url}>{name}</a>)}</nav>
         <div className="header-actions">
-          <a className="header-contact" href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className="header-contact" href="#contact">Get in touch <ArrowDown size={16} aria-hidden="true" /></a>
           <Button onClick={openBooking}>Book a consultation</Button>
         </div>
         <div className="mobile-book"><Button onClick={openBooking}>Book</Button></div>
@@ -139,7 +139,7 @@ function App() {
             }}>
               <div className="flex items-center justify-between"><Dialog.Title>Explore Samvedna</Dialog.Title><Dialog.Close className="icon-button" aria-label="Close navigation"><X /></Dialog.Close></div>
               <Dialog.Description className="sr-only">Links to sections of this website.</Dialog.Description>
-              <nav aria-label="Mobile navigation">{[...navigation, ['Get in touch', '#contact']].map(([name, url]) => <a key={url} href={url} onClick={() => setMenu(false)}>{name}<ArrowUpRight size={18} /></a>)}</nav>
+              <nav aria-label="Mobile navigation">{[...navigation, ['Get in touch', '#contact']].map(([name, url]) => <a key={url} href={url} onClick={() => setMenu(false)}>{name}<ArrowRight size={18} aria-hidden="true" /></a>)}</nav>
               <Button variant="green" onClick={() => { bookingFromMenu.current = true; setMenu(false) }}>Book a consultation</Button>
             </Dialog.Content>
           </Dialog.Portal>
@@ -150,8 +150,8 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow"><span /> Psychological & Counselling Centre</p>
             <h1>A little room<br />to <em>feel heard.</em></h1>
-            <p className="hero-description">A space to talk through what’s on your mind and explore what taking the next step could look like.</p>
-            <div className="hero-actions flex flex-wrap items-center gap-5"><Button asChild><a href="#contact">Enquire about a session <ArrowUpRight size={18} /></a></Button><a className="quiet-link" href="#about">Explore the centre <ArrowDown size={15} /></a></div>
+            <p className="hero-description">A space to talk through whatâ€™s on your mind and explore what taking the next step could look like.</p>
+            <div className="hero-actions flex flex-wrap items-center gap-5"><Button asChild><a href="#contact">Enquire about a session <ArrowDown size={18} aria-hidden="true" /></a></Button><a className="quiet-link" href="#about">Explore the centre <ArrowDown size={15} /></a></div>
           </div>
           <figure className="hero-figure">
             <div className="hero-image"><img src={media('consultation')} alt={gallery[0].alt} width="1080" height="807" fetchPriority="high" /></div>
@@ -161,8 +161,8 @@ function App() {
 
         <section id="about" className="about section">
           <div className="shell editorial" data-reveal>
-            <p className="eyebrow"><span /> About Samvedna</p>
-            <div><h2>Start with what’s<br /><em>on your mind.</em></h2><p>Samvedna is a psychological and counselling centre. If you’re considering a consultation, you can start by asking about the process and finding out what to expect.</p></div>
+            <div><p className="eyebrow"><span /> About Samvedna</p><img className="about-portrait" src={media('doctor')} alt="Portrait of the doctor at Samvedna" width="800" height="800" loading="lazy" /></div>
+            <div><h2>Start with whatâ€™s<br /><em>on your mind.</em></h2><p>Samvedna is a psychological and counselling centre. If youâ€™re considering a consultation, you can start by asking about the process and finding out what to expect.</p></div>
           </div>
         </section>
 
@@ -201,11 +201,11 @@ function App() {
         </section>
 
         <section id="contact" className="section contact">
-          <div className="shell editorial" data-reveal><div><p className="eyebrow"><span /> Get in touch</p><h2>Let’s start with<br /><em>a conversation.</em></h2></div><div><p>Message Samvedna to ask about a first consultation, check availability or find out how to visit the centre.</p><div className="consult-actions"><Button onClick={openBooking}>Book a consultation</Button><Button asChild variant="outline"><a href={instagram} target="_blank" rel="noopener noreferrer">Message on Instagram<ArrowUpRight size={18} aria-hidden="true" /></a></Button></div><span className="handle">@samvedna.therapy</span></div></div>
+          <div className="shell editorial" data-reveal><div><p className="eyebrow"><span /> Get in touch</p><h2>Letâ€™s start with<br /><em>a conversation.</em></h2></div><div><p>Message Samvedna to ask about a first consultation, check availability or find out how to visit the centre.</p><div className="consult-actions"><Button onClick={openBooking}>Book a consultation</Button><Button asChild variant="outline"><a href={instagram} target="_blank" rel="noopener noreferrer">Message on Instagram<ArrowUpRight size={18} aria-hidden="true" /></a></Button></div><span className="handle">@samvedna.therapy</span></div></div>
         </section>
       </main>
       <BookingDialog open={booking} onOpenChange={setBooking} onCloseAutoFocus={event => { event.preventDefault(); bookingReturn.current?.focus() }} />
-      <footer className="shell footer"><div><Brand /><p>Psychological & Counselling Centre</p></div><a href={instagram} target="_blank" rel="noopener noreferrer" className="quiet-link"><Camera size={18} /> Instagram <ArrowUpRight size={15} /></a><a href="#top" className="quiet-link">Back to top ↑</a></footer>
+      <footer className="shell footer"><div><Brand /><p>Psychological & Counselling Centre</p></div><a href={instagram} target="_blank" rel="noopener noreferrer" className="quiet-link"><Camera size={18} /> Instagram <ArrowUpRight size={15} /></a><a href="#top" className="quiet-link">Back to top <ArrowUp size={15} aria-hidden="true" /></a></footer>
     </div>
   </div>
 }
