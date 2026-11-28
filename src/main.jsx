@@ -18,8 +18,8 @@ const media = name => import.meta.env.BASE_URL + 'media/' + name + '.webp'
 const logo = import.meta.env.BASE_URL + 'logo.jpg'
 const navigation = [['The centre', '#about'], ['Consultations', '#consultations'], ['The space', '#space'], ['FAQ', '#faq']]
 const gallery = [
-  { file: 'consultation', title: 'Consultation room', alt: 'Two chairs by a sunlit window in Samvednaâ€™s consultation room' },
-  { file: 'reception', title: 'Reception', alt: 'Samvednaâ€™s reception desk and waiting area' },
+  { file: 'consultation', title: 'Consultation room', alt: 'Two chairs by a sunlit window in Samvedna’s consultation room' },
+  { file: 'reception', title: 'Reception', alt: 'Samvedna’s reception desk and waiting area' },
   { file: 'studio', title: 'Inside the centre', alt: 'Inside the centre, with a colourful mountain mural and bookshelves' },
   { file: 'signage', title: 'Samvedna signage', alt: 'Samvedna Psychological & Counselling Centre sign' },
 ]
@@ -70,7 +70,7 @@ function App() {
   useLayoutEffect(() => {
     const root = document.documentElement
     const overflow = root.style.overflow
-    const finish = () => { root.style.overflow = overflow; setSplash(false) }
+    const finish = () => { clearTimeout(safety); root.style.overflow = overflow; setSplash(false) }
     let safety
     if (splash) {
       try { sessionStorage.setItem('samvedna-splash', '1') } catch {}
@@ -150,7 +150,7 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow"><span /> Psychological & Counselling Centre</p>
             <h1>A little room<br />to <em>feel heard.</em></h1>
-            <p className="hero-description">A space to talk through whatâ€™s on your mind and explore what taking the next step could look like.</p>
+            <p className="hero-description">A space to talk through what’s on your mind and explore what taking the next step could look like.</p>
             <div className="hero-actions flex flex-wrap items-center gap-5"><Button asChild><a href="#contact">Enquire about a session <ArrowDown size={18} aria-hidden="true" /></a></Button><a className="quiet-link" href="#about">Explore the centre <ArrowDown size={15} /></a></div>
           </div>
           <figure className="hero-figure">
@@ -162,7 +162,7 @@ function App() {
         <section id="about" className="about section">
           <div className="shell editorial" data-reveal>
             <div><p className="eyebrow"><span /> About Samvedna</p><img className="about-portrait" src={media('doctor')} alt="Portrait of the doctor at Samvedna" width="800" height="800" loading="lazy" /></div>
-            <div><h2>Start with whatâ€™s<br /><em>on your mind.</em></h2><p>Samvedna is a psychological and counselling centre. If youâ€™re considering a consultation, you can start by asking about the process and finding out what to expect.</p></div>
+            <div><h2>Start with what’s<br /><em>on your mind.</em></h2><p>Samvedna is a psychological and counselling centre. If you’re considering a consultation, you can start by asking about the process and finding out what to expect.</p></div>
           </div>
         </section>
 
@@ -201,7 +201,7 @@ function App() {
         </section>
 
         <section id="contact" className="section contact">
-          <div className="shell editorial" data-reveal><div><p className="eyebrow"><span /> Get in touch</p><h2>Letâ€™s start with<br /><em>a conversation.</em></h2></div><div><p>Message Samvedna to ask about a first consultation, check availability or find out how to visit the centre.</p><div className="consult-actions"><Button onClick={openBooking}>Book a consultation</Button><Button asChild variant="outline"><a href={instagram} target="_blank" rel="noopener noreferrer">Message on Instagram<ArrowUpRight size={18} aria-hidden="true" /></a></Button></div><span className="handle">@samvedna.therapy</span></div></div>
+          <div className="shell editorial" data-reveal><div><p className="eyebrow"><span /> Get in touch</p><h2>Let’s start with<br /><em>a conversation.</em></h2></div><div><p>Message Samvedna to ask about a first consultation, check availability or find out how to visit the centre.</p><div className="consult-actions"><Button onClick={openBooking}>Book a consultation</Button><Button asChild variant="outline"><a href={instagram} target="_blank" rel="noopener noreferrer">Message on Instagram<ArrowUpRight size={18} aria-hidden="true" /></a></Button></div><span className="handle">@samvedna.therapy</span></div></div>
         </section>
       </main>
       <BookingDialog open={booking} onOpenChange={setBooking} onCloseAutoFocus={event => { event.preventDefault(); bookingReturn.current?.focus() }} />
