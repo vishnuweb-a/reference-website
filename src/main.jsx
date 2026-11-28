@@ -15,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const instagram = 'https://www.instagram.com/samvedna.therapy/'
 const media = name => import.meta.env.BASE_URL + 'media/' + name + '.webp'
+const logo = import.meta.env.BASE_URL + 'logo.jpg'
 const navigation = [['The centre', '#about'], ['Consultations', '#consultations'], ['The space', '#space'], ['FAQ', '#faq']]
 const gallery = [
   { file: 'consultation', title: 'Consultation room', alt: 'Two chairs by a sunlit window in Samvedna’s consultation room' },
@@ -39,11 +40,7 @@ function Button({ asChild, variant, ...props }) {
 }
 
 function Brand() {
-  return <a href="#top" className="brand" aria-label="Samvedna home"><span className="brand-mark" aria-hidden="true">S<span>♥</span></span><span>samvedna</span></a>
-}
-
-function ContactLink({ children }) {
-  return <Button asChild><a href={instagram} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={18} aria-hidden="true" /></a></Button>
+  return <a href="#top" className="brand" aria-label="Samvedna home"><img src={logo} alt="" className="brand-mark" /><span>samvedna</span></a>
 }
 
 // Once per tab session; add ?splash to the URL to replay it.
@@ -114,7 +111,7 @@ function App() {
 
   return <div ref={page} id="top">
     {splash && <div className="splash" aria-hidden="true">
-      <span className="brand-mark splash-mark">S<span>♥</span></span>
+      <img src={logo} alt="" className="brand-mark splash-mark" />
       <span className="splash-word">samvedna</span>
       <span className="splash-name">Psychological & Counselling Centre</span>
     </div>}
@@ -127,6 +124,7 @@ function App() {
           <a className="header-contact" href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a>
           <Button onClick={openBooking}>Book a consultation</Button>
         </div>
+        <div className="mobile-book"><Button onClick={openBooking}>Book</Button></div>
         <Dialog.Root open={menu} onOpenChange={setMenu}>
           <Dialog.Trigger asChild><button ref={menuButton} className="mobile-toggle" aria-label="Open navigation"><Menu /></button></Dialog.Trigger>
           <Dialog.Portal>
@@ -203,7 +201,7 @@ function App() {
         </section>
 
         <section id="contact" className="section contact">
-          <div className="shell editorial" data-reveal><div><p className="eyebrow"><span /> Get in touch</p><h2>Let’s start with<br /><em>a conversation.</em></h2></div><div><p>Message Samvedna to ask about a first consultation, check availability or find out how to visit the centre.</p><ContactLink>Message on Instagram</ContactLink><span className="handle">@samvedna.therapy</span></div></div>
+          <div className="shell editorial" data-reveal><div><p className="eyebrow"><span /> Get in touch</p><h2>Let’s start with<br /><em>a conversation.</em></h2></div><div><p>Message Samvedna to ask about a first consultation, check availability or find out how to visit the centre.</p><div className="consult-actions"><Button onClick={openBooking}>Book a consultation</Button><Button asChild variant="outline"><a href={instagram} target="_blank" rel="noopener noreferrer">Message on Instagram<ArrowUpRight size={18} aria-hidden="true" /></a></Button></div><span className="handle">@samvedna.therapy</span></div></div>
         </section>
       </main>
       <BookingDialog open={booking} onOpenChange={setBooking} onCloseAutoFocus={event => { event.preventDefault(); bookingReturn.current?.focus() }} />
